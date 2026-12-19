@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: salesforce-crud-app
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SF_LOGIN_URL
+        value: https://login.salesforce.com
+      - key: SF_API_VERSION
+        value: v60.0
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SF_CLIENT_ID
+        sync: false
+      - key: SF_CLIENT_SECRET
+        sync: false
+      - key: SF_CALLBACK_URL
+        sync: false
